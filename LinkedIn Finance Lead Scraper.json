@@ -1,0 +1,586 @@
+{
+  "name": "LinkedIn Finance Lead Scraper",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1bcbd0a0-04dd-41f8-ac3d-70f033f138e4",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "16FRpRCAyj_fq7rQG3ynTD8ibC20REl0rloSGMGX4S18",
+          "mode": "list",
+          "cachedResultName": "Linkdin email gen AI",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16FRpRCAyj_fq7rQG3ynTD8ibC20REl0rloSGMGX4S18/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16FRpRCAyj_fq7rQG3ynTD8ibC20REl0rloSGMGX4S18/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "ab3536c6-e91a-4cb4-bafb-b28f36fb47fb",
+      "name": "Read Existing Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1136,
+        528
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IPeMhqnjjRnA3rzp",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const tagged = items.map(item => ({ json: { _source: 'existing', Email: (item.json['Email'] || '').toLowerCase().trim(), Profile: (item.json['Profile '] || '').toLowerCase().trim() } }));\nreturn tagged.length > 0 ? tagged : [{ json: { _source: 'existing', Email: '__empty__', Profile: '__empty__' } }];"
+      },
+      "id": "581d0054-8737-4fee-a5aa-92dc5ed404a6",
+      "name": "Tag Existing Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        528
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "2eb7e16d-20d9-4984-ac2b-988cb67d0718",
+      "name": "Merge for Dedup",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1584,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://serpapi.com/search.json",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "(\"finance manager\" OR \"finance director\" OR CFO) \"linkedin.com/in\" india"
+            },
+            {
+              "name": "api_key",
+              "value": "edf13e37146fe76d4a58ca9b88eb585831eaed692ff2c7131656863b1b77c8bd"
+            },
+            {
+              "name": "num",
+              "value": "20"
+            },
+            {
+              "name": "start",
+              "value": "0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "82ce64da-2cf4-4fc6-b82a-4915ab1edfbd",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        16,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "id": "7c43f36b-9110-4553-9ae3-f102b6e238cc",
+      "name": "Merge HTTP Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        240,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://serpapi.com/search.json",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "(\"finance manager\" OR \"finance director\" OR CFO) \"linkedin.com/in\" india"
+            },
+            {
+              "name": "api_key",
+              "value": "edf13e37146fe76d4a58ca9b88eb585831eaed692ff2c7131656863b1b77c8bd"
+            },
+            {
+              "name": "num",
+              "value": "20"
+            },
+            {
+              "name": "start",
+              "value": "20"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "68a2579a-055f-4e03-83d0-3bc4688cf49b",
+      "name": "HTTP Request1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        16,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://serpapi.com/search.json",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "(\"finance manager\" OR \"finance director\" OR CFO) \"linkedin.com/in\" india"
+            },
+            {
+              "name": "api_key",
+              "value": "edf13e37146fe76d4a58ca9b88eb585831eaed692ff2c7131656863b1b77c8bd"
+            },
+            {
+              "name": "num",
+              "value": "20"
+            },
+            {
+              "name": "start",
+              "value": "40"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7ad2ef53-3f9e-4964-8ed6-ff8ef4b6a011",
+      "name": "HTTP Request2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        16,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const allResults = [];\nfor (const item of items) {\n  const organicResults = item.json.organic_results || [];\n  for (const result of organicResults) {\n    const title = result.title || \"\";\n    const link  = result.link  || \"\";\n    if (!link.includes(\"linkedin.com/in/\")) continue;\n    const cleanTitle = title.replace(/\\s*\\|\\s*LinkedIn.*$/i, \"\").trim();\n    let name = \"\", role = \"\";\n    if (cleanTitle.includes(\" - \")) {\n      const idx = cleanTitle.indexOf(\" - \");\n      name = cleanTitle.substring(0, idx).trim();\n      role = cleanTitle.substring(idx + 3).trim();\n    } else { name = cleanTitle; }\n    if (!name) continue;\n    let company = \"\";\n    const extensions = result && result.rich_snippet && result.rich_snippet.top && result.rich_snippet.top.extensions ? result.rich_snippet.top.extensions : [];\n    for (let i = extensions.length - 1; i >= 0; i--) {\n      const ext = extensions[i].trim();\n      const looksLikeLocation = /,/.test(ext) && ext.split(\",\").length >= 2 && ext.length < 60;\n      const looksLikeRole = /\\|/.test(ext) || (/-/.test(ext) && ext.split(/-/).length > 2);\n      if (!looksLikeLocation && !looksLikeRole && ext.length > 2) { company = ext; break; }\n    }\n    if (!company) {\n      const snippetText = result.snippet || \"\";\n      const atMatch = snippetText.match(/at ([A-Z][^.\\n,]{2,40})/);\n      if (atMatch) company = atMatch[1].trim();\n    }\n    allResults.push({ json: { name, role, company, profile: link } });\n  }\n}\nreturn allResults.length > 0 ? allResults : [{ json: { error: \"No LinkedIn profiles found\" } }];"
+      },
+      "id": "02371824-095a-4b01-9ec3-60f1e43b065b",
+      "name": "Parse and Extract Company",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const K = { 'unilever': 'unilever.com', 'hindustan unilever': 'hul.co.in', 'tata consultancy': 'tcs.com', 'tata consumer': 'tataconsumerproducts.com', 'tcs': 'tcs.com', 'tata': 'tata.com', 'infosys': 'infosys.com', 'wipro': 'wipro.com', 'hcl': 'hcltech.com', 'reliance': 'ril.com', 'mahindra': 'mahindra.com', 'hdfc': 'hdfcbank.com', 'icici': 'icicibank.com', 'axis bank': 'axisbank.com', 'kotak': 'kotak.com', 'sbi': 'sbi.co.in', 'bajaj': 'bajajfinserv.in', 'pfizer': 'pfizer.com', 'johnson & johnson': 'jnj.com', 'johnson and johnson': 'jnj.com', 'jnj': 'jnj.com', 'medtronic': 'medtronic.com', 'novartis': 'novartis.com', 'astrazeneca': 'astrazeneca.com', 'gsk': 'gsk.com', 'abbott': 'abbott.com', 'wells fargo': 'wellsfargo.com', 'amazon': 'amazon.com', 'google': 'google.com', 'microsoft': 'microsoft.com', 'ibm': 'ibm.com', 'oracle': 'oracle.com', 'sap': 'sap.com', 'accenture': 'accenture.com', 'deloitte': 'deloitte.com', 'kpmg': 'kpmg.com', 'pwc': 'pwc.com', 'ernst young': 'ey.com', 'mckinsey': 'mckinsey.com', 'bcg': 'bcg.com', 'beiersdorf': 'beiersdorf.com', 'nivea': 'beiersdorf.com', 'nestle': 'nestle.com', 'pepsico': 'pepsico.com', 'itc': 'itcportal.com', 'asian paints': 'asianpaints.com', 'marico': 'marico.com', 'dabur': 'dabur.com', 'godrej': 'godrej.com', 'airtel': 'airtel.in', 'jio': 'jio.com', 'zomato': 'zomato.com', 'swiggy': 'swiggy.com', 'paytm': 'paytm.com', 'flipkart': 'flipkart.com', 'healthium': 'healthiummedtech.com', 'sagility': 'sagilityhealth.com', 'lyzr': 'lyzr.ai', 'sugar cosmetics': 'sugarcosmetics.com', 'kuehne nagel': 'kuehne-nagel.com', 'thyssenkrupp': 'thyssenkrupp.com', 'laxmi organic': 'laxmiorganic.com', 'ust': 'ust.com', 'capsugel': 'capsugel.com', 'zype': 'zype.com', 'apollo': 'apollohospitals.com' };\nfunction getDomain(c) {\n  if (!c || c.trim().length < 2) return '';\n  const lower = c.toLowerCase().trim();\n  for (const [key, domain] of Object.entries(K)) { if (lower.includes(key)) return domain; }\n  const clean = lower.replace(/\\s*(pvt\\.?|ltd\\.?|limited|inc\\.?|corp\\.?|private|india|llp)\\.?\\s*/gi, ' ').replace(/[^a-z0-9]/g, '').trim();\n  return clean.length > 2 ? clean + '.com' : '';\n}\nreturn items.map(item => ({ json: { ...item.json, domain: getDomain(item.json.company || '') } }));"
+      },
+      "id": "f0b2c6e8-3955-492e-87dd-7e4cca5a3f51",
+      "name": "Smart Domain Lookup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        688,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  const name = item.json.name || \"\"; const domain = item.json.domain || \"\"; const emails = [];\n  const parts = name.toLowerCase().replace(/[^a-z\\s]/g, '').trim().split(/\\s+/);\n  const first = parts[0] || \"\"; const last = parts[parts.length - 1] || \"\"; const mid = parts.length > 2 ? parts[1] : \"\";\n  if (domain && first) {\n    emails.push(first + '.' + last + '@' + domain);\n    emails.push(first + last + '@' + domain);\n    emails.push(first[0] + last + '@' + domain);\n    emails.push(first + '@' + domain);\n    if (mid) { emails.push(first + '.' + mid[0] + '.' + last + '@' + domain); }\n  }\n  if (!domain && first && last && first !== last) { emails.push(first + '.' + last + '@gmail.com'); }\n  return { json: { ...item.json, email_candidates: emails } };\n});"
+      },
+      "id": "aaf34a01-1e40-4489-96bd-a70b8833be8a",
+      "name": "Generate Email Candidates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  const emails = item.json.email_candidates || []; const domain = item.json.domain || \"\"; let selected = \"\";\n  for (const e of emails) { if (domain && e.includes(domain)) { selected = e; break; } }\n  if (!selected) { for (const e of emails) { if (!e.includes(\"gmail\") && !e.includes(\"yahoo\") && !e.includes(\"hotmail\")) { selected = e; break; } } }\n  if (!selected && emails.length > 0) selected = emails[0];\n  return { json: { ...item.json, email: selected } };\n});"
+      },
+      "id": "68331eee-6ce0-455f-b52f-5bf1b417b45d",
+      "name": "Select Best Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.filter(item => item.json.email && item.json.name).map(item => {\n  const email = item.json.email || \"\"; const domain = item.json.domain || \"\";\n  let status = \"Low\";\n  if (domain && email.includes(domain)) status = \"High\";\n  else if (!email.includes(\"gmail\") && !email.includes(\"yahoo\")) status = \"Medium\";\n  return { json: { ...item.json, status, _source: 'new' } };\n});"
+      },
+      "id": "9472f8db-c792-4830-94dc-2f0da8b13256",
+      "name": "Assign Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const existingEmails = new Set(); const existingProfiles = new Set();\nfor (const item of items) {\n  if (item.json._source === 'existing') {\n    const e = (item.json.Email || '').toLowerCase().trim();\n    const p = (item.json.Profile || '').toLowerCase().trim();\n    if (e && e !== '__empty__') existingEmails.add(e);\n    if (p && p !== '__empty__') existingProfiles.add(p);\n  }\n}\nreturn items.filter(item => item.json._source === 'new').filter(item => {\n  const email = (item.json.email || '').toLowerCase().trim();\n  const profile = (item.json.profile || '').toLowerCase().trim();\n  return !existingEmails.has(email) && !existingProfiles.has(profile);\n}).map(item => {\n  const { _source, email_candidates, ...clean } = item.json;\n  return { json: clean };\n});"
+      },
+      "id": "0382a474-fb49-475d-8ede-6254d91b3442",
+      "name": "Filter Already Existing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1808,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "email",
+        "options": {}
+      },
+      "id": "131d2cbb-214d-4aa2-a93b-f803be509565",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        2032,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "16FRpRCAyj_fq7rQG3ynTD8ibC20REl0rloSGMGX4S18",
+          "mode": "list",
+          "cachedResultName": "Linkdin email gen AI",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16FRpRCAyj_fq7rQG3ynTD8ibC20REl0rloSGMGX4S18/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16FRpRCAyj_fq7rQG3ynTD8ibC20REl0rloSGMGX4S18/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name ": "={{$json.name}}",
+            "Role": "={{$json.role}}",
+            "Profile ": "={{$json.profile}}",
+            "Domain": "={{$json.domain}}",
+            "Email": "={{$json.email}}",
+            "Status": "={{$json.status}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Profile ",
+              "displayName": "Profile ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Domain",
+              "displayName": "Domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "158735a6-dfc1-449b-9a81-79206978d027",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2256,
+        368
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IPeMhqnjjRnA3rzp",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Read Existing Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Existing Sheet": {
+      "main": [
+        [
+          {
+            "node": "Tag Existing Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag Existing Rows": {
+      "main": [
+        [
+          {
+            "node": "Merge for Dedup",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge for Dedup": {
+      "main": [
+        [
+          {
+            "node": "Filter Already Existing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Merge HTTP Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge HTTP Results": {
+      "main": [
+        [
+          {
+            "node": "Parse and Extract Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Merge HTTP Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Merge HTTP Results",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Parse and Extract Company": {
+      "main": [
+        [
+          {
+            "node": "Smart Domain Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Smart Domain Lookup": {
+      "main": [
+        [
+          {
+            "node": "Generate Email Candidates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Email Candidates": {
+      "main": [
+        [
+          {
+            "node": "Select Best Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Best Email": {
+      "main": [
+        [
+          {
+            "node": "Assign Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign Status": {
+      "main": [
+        [
+          {
+            "node": "Merge for Dedup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Already Existing": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true
+  },
+  "versionId": "b5d7c8df-429e-4127-ba88-6227c7d0c4a6",
+  "meta": {
+    "aiBuilderAssisted": true,
+    "instanceId": "034a01941a715445b282b08c1877cd5f1a28b2632e14b0164f598db96f0bb869"
+  },
+  "id": "utr47hHgv7fTdRUB",
+  "tags": []
+}
